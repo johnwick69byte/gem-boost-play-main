@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Gems Earning App Design System - Premium Purple Gold Theme */
+
+@layer base {
+  :root {
+    --background: 240 20% 5%;
+    --foreground: 280 15% 95%;
+
+    --card: 240 15% 8%;
+    --card-foreground: 280 10% 92%;
+
+    --popover: 240 15% 8%;
+    --popover-foreground: 280 10% 92%;
+
+    --primary: 280 100% 70%;
+    --primary-foreground: 240 20% 5%;
+
+    --secondary: 240 15% 12%;
+    --secondary-foreground: 280 10% 92%;
+
+    --muted: 240 10% 15%;
+    --muted-foreground: 280 8% 70%;
+
+    --accent: 45 100% 65%;
+    --accent-foreground: 240 20% 5%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 280 10% 95%;
+
+    --border: 240 15% 20%;
+    --input: 240 15% 12%;
+    --ring: 280 100% 70%;
+
+    /* Custom Design Tokens */
+    --primary-glow: 280 100% 80%;
+    --accent-glow: 45 100% 75%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(280 100% 70%), hsl(320 100% 75%));
+    --gradient-accent: linear-gradient(135deg, hsl(45 100% 65%), hsl(30 100% 70%));
+    --gradient-card: linear-gradient(135deg, hsl(240 15% 8%), hsl(240 20% 12%));
+    --gradient-background: linear-gradient(180deg, hsl(240 20% 5%), hsl(250 25% 8%));
+    
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(280 100% 70% / 0.3);
+    --shadow-accent-glow: 0 0 30px hsl(45 100% 65% / 0.4);
+    --shadow-card: 0 8px 32px hsl(240 20% 3% / 0.6);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .light {
+    --background: 280 15% 98%;
+    --foreground: 240 20% 8%;
+
+    --card: 280 10% 95%;
+    --card-foreground: 240 15% 12%;
+
+    --popover: 280 10% 95%;
+    --popover-foreground: 240 15% 12%;
+
+    --primary: 280 100% 60%;
+    --primary-foreground: 280 15% 98%;
+
+    --secondary: 280 8% 92%;
+    --secondary-foreground: 240 15% 12%;
+
+    --muted: 280 6% 90%;
+    --muted-foreground: 240 10% 45%;
+
+    --accent: 45 100% 55%;
+    --accent-foreground: 280 15% 98%;
+
+    --destructive: 0 84.2% 50%;
+    --destructive-foreground: 280 15% 98%;
+
+    --border: 280 8% 85%;
+    --input: 280 8% 92%;
+    --ring: 280 100% 60%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground;
+    background: var(--gradient-background);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .card-gradient {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+    transition: var(--transition-smooth);
+  }
+  
+  .glow-effect:hover {
+    box-shadow: var(--shadow-glow), 0 0 60px hsl(280 100% 70% / 0.4);
+  }
+  
+  .accent-glow {
+    box-shadow: var(--shadow-accent-glow);
+  }
+  
+  .diamond-shine {
+    animation: shine 2s ease-in-out infinite;
+  }
+}
+
+@keyframes shine {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: var(--shadow-glow); }
+  50% { box-shadow: var(--shadow-glow), 0 0 80px hsl(280 100% 70% / 0.5); }
+}
